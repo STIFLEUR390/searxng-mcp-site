@@ -1,5 +1,3 @@
-import type { CSSProperties } from "react";
-
 import { CopyButton } from "@/components/copy-button";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { MobileMenu } from "@/components/mobile-menu";
@@ -89,11 +87,6 @@ const SAMPLE_RESULT = `# Search results ("searxng instance")
 
 Note: some engines did not respond: brave (Suspended: too many requests), duckduckgo (CAPTCHA), wikipedia (Suspended: too many requests)`;
 
-/** Section height in screens: `--h` desktop, `--hm` phone. */
-function size(h: number, hm?: number): CSSProperties {
-  return { "--h": h, ...(hm ? { "--hm": hm } : {}) } as CSSProperties;
-}
-
 function Mark() {
   return (
     <span className="glyph" aria-hidden>
@@ -165,7 +158,7 @@ export function Landing({
       </header>
 
       <main id="main">
-        <section className="hero" style={size(1)}>
+        <section className="hero">
           <div className="wrap hero-grid">
             <div className="hero-text">
               <p className="eyebrow">
@@ -261,7 +254,7 @@ export function Landing({
           </div>
         </section>
 
-        <section className="section band" id="demo" style={size(1, 2)}>
+        <section className="section band" id="demo">
           <div className="wrap">
             <div className="section-head">
               <p className="eyebrow">
@@ -281,7 +274,7 @@ export function Landing({
           </div>
         </section>
 
-        <section className="section" id="output" style={size(1, 2)}>
+        <section className="section" id="output">
           <div className="wrap">
             <div className="section-head">
               <p className="eyebrow">
@@ -403,7 +396,7 @@ export function Landing({
           </div>
         </section>
 
-        <section className="section band" id="tools" style={size(2)}>
+        <section className="section band" id="tools">
           <div className="wrap">
             <div className="section-head">
               <p className="eyebrow">
@@ -463,7 +456,7 @@ export function Landing({
           </div>
         </section>
 
-        <section className="section" id="install" style={size(1, 2)}>
+        <section className="section" id="install">
           <div className="wrap">
             <div className="section-head">
               <p className="eyebrow">
@@ -568,7 +561,7 @@ export function Landing({
           </div>
         </section>
 
-        <section className="section band" id="instances" style={size(1, 2)}>
+        <section className="section band" id="instances">
           <div className="wrap">
             <div className="section-head">
               <p className="eyebrow">

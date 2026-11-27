@@ -343,8 +343,10 @@ export function Playground({ strings }: { strings: PlaygroundStrings }) {
                         <div className="thumbs">
                           <img
                             src={(result.thumbnail ?? result.image) as string}
-                            alt={result.title}
-                            loading="eager"
+                            alt=""
+                            width={72}
+                            height={48}
+                            loading="lazy"
                             referrerPolicy="no-referrer"
                             onError={(event) => {
                               event.currentTarget.style.display = "none";

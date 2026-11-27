@@ -268,7 +268,6 @@ a {
 
 main > section,
 footer.closing {
-  height: calc(var(--h, 1) * 100svh);
   padding: var(--padt) 0 calc(var(--padb) + var(--bar));
 }
 
@@ -276,8 +275,6 @@ footer.closing {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  height: 100%;
-  min-height: 0;
 }
 
 .section.band {
@@ -306,6 +303,7 @@ footer.closing {
 .wordmark {
   display: inline-flex;
   align-items: center;
+  min-height: 24px;
   gap: 10px;
   min-width: 0;
   color: var(--ink);
@@ -402,7 +400,11 @@ footer.closing {
 }
 
 .langs a {
-  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 6px;
+  border-radius: 4px;
   color: var(--faint);
   text-decoration: none;
 }
@@ -627,6 +629,7 @@ footer.closing {
 .hero {
   position: relative;
   overflow: hidden;
+  min-height: 100svh;
   padding-top: var(--padt);
   padding-bottom: 64px;
 }
@@ -782,7 +785,6 @@ footer.closing {
 }
 
 .terminal pre {
-  max-height: 360px;
   margin: 0;
   padding: 18px;
   overflow: auto;
@@ -1102,7 +1104,9 @@ footer.closing {
   flex: 1;
   flex-direction: column;
   min-height: 0;
+  max-height: clamp(420px, 60svh, 620px);
   overflow: auto;
+  scrollbar-width: thin;
 }
 
 .results {
@@ -2081,6 +2085,11 @@ footer.closing {
 /* ---------- compact desktop / tablet ---------- */
 
 @media (max-width: 1100px) {
+  /* Sans le terminal à droite, un hero plein écran n'est que du vide. */
+  .hero {
+    min-height: 0;
+  }
+
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
@@ -2231,13 +2240,6 @@ footer.closing {
   }
 }
 
-@media (min-width: 1024px) and (max-width: 1100px) {
-  #output,
-  #install {
-    height: calc(2 * 100svh);
-  }
-}
-
 @media (max-width: 1023px) {
   .env {
     table-layout: fixed;
@@ -2282,12 +2284,11 @@ footer.closing {
   }
 
   main > section:not(.hero) {
-    height: calc(var(--hm, var(--h, 1)) * 100lvh);
     padding-bottom: calc(var(--padb) + var(--bar));
   }
 
   .hero {
-    height: 100svh;
+    min-height: 100svh;
     padding-bottom: 24px;
   }
 
